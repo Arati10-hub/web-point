@@ -4,8 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "cucumber-js"
-  },
+
+ "test": "cucumber-js features/login.feature --require features/step_definitions/steps.js --require features/support/hooks.js --require features/support/world.js",
+    "test:headed": "cucumber-js features/login.feature --require features/step_definitions/steps.js --require features/support/hooks.js --require features/support/world.js --world-parameters '{\"headed\": true}'"
+
+    },
   "keywords": [],
   "author": "",
   "license": "ISC",

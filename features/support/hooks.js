@@ -1,12 +1,17 @@
-const { After, Before } = require('@cucumber/cucumber');
-const { chromium } = require('@playwright/test');
+const { After, Before, AfterAll, BeforeAll } = require('@cucumber/cucumber');
+
+BeforeAll(async function () {
+  console.log(' Starting test execution...');
+});
+
+AfterAll(async function () {
+  console.log(' Test execution completed');
+});
 
 Before(async function () {
-  this.browser = await chromium.launch({ headless: true }); 
-  this.context = await this.browser.newContext();
-  this.page = await this.context.newPage();
+  await this.initBrowser();
 });
 
 After(async function () {
-  await this.browser.close();
+  await this.closeBrowser();
 });
